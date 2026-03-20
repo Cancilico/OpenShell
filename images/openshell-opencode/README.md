@@ -1,13 +1,37 @@
 # OpenCode Sandbox Image
 
-Target image family for OpenCode sandboxes on OpenShell.
+Custom OpenShell sandbox image for OpenCode.
 
-Planned contents:
-- Dockerfile or build inputs derived from OpenShell community base
-- OpenCode runtime dependencies
-- Telegram mirror tooling
-- runtime wrapper scripts
+Current additions on top of the OpenShell community base image:
 
-Validation target for a later phase:
-- build image successfully
-- launch a sandbox profile successfully
+- `ripgrep`
+- `fd`
+- `jq`
+- `tmux`
+- `less`
+- `git-lfs`
+- `opencode-start` helper to launch `opencode serve`
+
+Default image policy:
+
+- `policies/flex/opencode.yaml`
+
+Build example:
+
+```bash
+docker buildx build --builder oci-builder \
+  --provenance=false --sbom=false \
+  --output type=image,name=registry.cancilico.dev/openshell-opencode:0.1.0,push=true,oci-mediatypes=true \
+  /workspaces/cancilico-openshell
+```
+
+Runtime example:
+
+```bash
+openshell sandbox create \
+  --name cancilico-opencode-flex \
+  --from registry.cancilico.dev/openshell-opencode:0.1.0 \
+  --policy /workspaces/cancilico-openshell/policies/flex/opencode.yaml \
+  --forward 4096 \
+  -- opencode-start
+```

@@ -9,3 +9,14 @@ Phase 3 scripts:
 - `install-helm.sh`
 - `bootstrap-gateway-on-host.sh`
 - `validate-gateway-host.sh`
+
+Phase 5 scripts:
+- `install-openshell-cli.sh`
+- `register-host-gateway.sh`
+- `patch-sandbox-privileged.sh`
+- `start-opencode-in-sandbox.sh`
+- `validate-opencode-sandbox.sh`
+
+Bootstrap helpers:
+- `build-supervisor-binary.sh`
+- `install-supervisor-on-host.sh`
