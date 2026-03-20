@@ -40,4 +40,7 @@ helm upgrade --install openshell "${UPSTREAM_DIR}/deploy/helm/openshell" \
   --create-namespace \
   -f "${RENDERED_VALUES}"
 
+kubectl apply -f "${UPSTREAM_DIR}/deploy/kube/manifests/agent-sandbox.yaml"
+
 kubectl rollout status statefulset/openshell -n "${NAMESPACE}" --timeout=300s
+kubectl rollout status statefulset/agent-sandbox-controller -n agent-sandbox-system --timeout=300s

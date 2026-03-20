@@ -49,7 +49,10 @@ bash scripts/validate-gateway-host.sh
 ## Expected outputs
 
 - namespace `openshell`
+- namespace `agent-sandbox-system`
 - healthy gateway pod
+- healthy `agent-sandbox-controller` pod
+- CRD `sandboxes.agents.x-k8s.io`
 - service `openshell` reachable inside the host cluster
 - generated rendered values file under `/opt/cancilico-openshell/runtime/`
 
