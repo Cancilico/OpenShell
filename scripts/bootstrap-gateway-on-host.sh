@@ -8,6 +8,12 @@ UPSTREAM_VALUES_TEMPLATE="${ROOT_DIR}/gateway/values/external-host-phase3.values
 RENDERED_VALUES="${RUNTIME_DIR}/openshell-phase3.rendered.values.yaml"
 NAMESPACE="${NAMESPACE:-openshell}"
 
+if [ ! -x /opt/openshell/bin/openshell-sandbox ]; then
+  printf 'missing supervisor binary at /opt/openshell/bin/openshell-sandbox\n' >&2
+  printf 'install it first with scripts/install-supervisor-on-host.sh\n' >&2
+  exit 1
+fi
+
 mkdir -p "${RUNTIME_DIR}" "${RUNTIME_DIR}/upstream"
 
 "${ROOT_DIR}/scripts/install-helm.sh"

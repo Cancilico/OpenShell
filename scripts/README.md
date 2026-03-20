@@ -10,6 +10,9 @@ Phase 3 scripts:
 - `bootstrap-gateway-on-host.sh`
 - `validate-gateway-host.sh`
 
+Foundation scripts:
+- `bootstrap-foundation.sh`
+
 Phase 5 scripts:
 - `install-openshell-cli.sh`
 - `register-host-gateway.sh`

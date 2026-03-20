@@ -11,6 +11,7 @@ kubectl get statefulset agent-sandbox-controller -n agent-sandbox-system >/dev/n
 kubectl get service openshell -n "${NAMESPACE}" >/dev/null
 kubectl rollout status statefulset/openshell -n "${NAMESPACE}" --timeout=300s >/dev/null
 kubectl rollout status statefulset/agent-sandbox-controller -n agent-sandbox-system --timeout=300s >/dev/null
+test -x /opt/openshell/bin/openshell-sandbox
 kubectl get pods -n "${NAMESPACE}" -o wide
 kubectl get pods -n agent-sandbox-system -o wide
 kubectl get svc -n "${NAMESPACE}" openshell -o wide
