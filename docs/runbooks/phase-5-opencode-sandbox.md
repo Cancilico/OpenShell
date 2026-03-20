@@ -41,6 +41,7 @@ docker buildx build --builder oci-builder \
 ```bash
 ./scripts/install-supervisor-on-host.sh
 ./scripts/register-host-gateway.sh
+./scripts/install-openshell-sdk.sh >/dev/null
 ```
 
 ### 4. Create and validate the flex sandbox in one flow
@@ -55,10 +56,16 @@ docker buildx build --builder oci-builder \
 ./profiles/opencode/create-hardened.sh
 ```
 
+Current note:
+
+- the flex path now avoids the old post-create patch by creating the sandbox through the OpenShell Python SDK with the required `pod_template` fields
+- the hardened path is still blocked until clean policy injection is solved
+
 ## Current known bootstrap exceptions
 
 - local CLI access uses a generated plaintext gateway metadata+tunnel helper rather than a clean registered remote gateway flow
-- sandbox still needs a post-create `privileged=true` patch to get network namespace setup working on the dedicated host k3s deployment model
+- sandbox creation now works cleanly for the flex path via the OpenShell Python SDK with a custom `pod_template`
 - supervisor binary is now installed through a dedicated helper, but still side-loaded onto the host at `/opt/openshell/bin/openshell-sandbox`
+- stock CLI `openshell sandbox create` still does not express the required pod template for this host model
 
 Treat all three as temporary bootstrap exceptions, not final platform design.

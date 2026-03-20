@@ -11,5 +11,6 @@ Current profile files:
 These are Cancilico operator profiles, not upstream OpenShell-native profile objects.
 
 Current bootstrap note:
-- on the dedicated host k3s path, sandboxes currently need a post-create privileged patch to pass network namespace setup
-- use `scripts/patch-sandbox-privileged.sh` after sandbox creation until that is solved structurally
+- `create-flex.sh` now creates the sandbox through the OpenShell Python SDK with a custom `pod_template`
+- this removes the old post-create patch from the normal flex flow while keeping the sandbox spec in the OpenShell server store
+- `create-hardened.sh` remains intentionally blocked until policy injection is cleaned up for a true hardened path

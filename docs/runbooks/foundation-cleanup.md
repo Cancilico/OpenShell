@@ -30,17 +30,18 @@ Why this is still debt:
 - this is a workable bootstrap path, not the final operator experience
 - the final design should use a cleaner gateway registration/auth story
 
-### 3. Sandbox creation still needs a privileged patch
+### 3. Sandbox pod-generation mismatch on the native create path
 
 Current state:
 
-- OpenCode sandbox creation succeeds only after `scripts/patch-sandbox-privileged.sh`
-- the patch also mounts `/run/netns` from the host and upgrades the sandbox security context
+- the native OpenShell CLI `CreateSandbox` path still generates a pod template that is missing the `/run/netns` host mount needed for proxy-mode sandboxes on this host model
+- we now avoid the old post-create patch in the normal flex flow by creating the sandbox through the OpenShell Python SDK with a custom `pod_template`
+- the old `scripts/patch-sandbox-privileged.sh` remains as a fallback/debug helper only
 
 Why this is still debt:
 
-- this means the current dedicated-host k3s path is not yet aligned with OpenShell's native sandbox expectations
-- the runtime is usable, but the substrate is not yet elegant
+- this means the current dedicated-host k3s path is not yet aligned with the stock CLI sandbox creation path
+- the runtime is usable, and we now have a no-fork API-level workaround, but the substrate still depends on a custom creation wrapper
 
 ### Current structural finding
 
@@ -56,12 +57,26 @@ Why this matters:
 
 - OpenShell-generated sandbox pods currently mount `/opt/openshell/bin` for the supervisor binary
 - they do not natively include the `/run/netns` hostPath + propagation setup we needed for proxy-mode sandboxes on this host model
-- that makes this a substrate-level mismatch, not just a convenience problem
+- the current no-fork workaround is the OpenShell Python SDK with a custom `pod_template`
+- that proves the substrate can work without forking, but also proves the stock CLI path is currently incomplete for this environment
+
+## Current conclusion
+
+We do not need a fork yet.
+
+The current cleanest no-fork substrate contract is:
+
+- dedicated host bootstrap installs the supervisor binary
+- local bootstrap gateway metadata/tunnel provides temporary operator access
+- sandbox creation for proxy-mode sandboxes goes through the OpenShell Python SDK with a custom `pod_template`
+
+This is not the final UX, but it is a reproducible no-fork foundation.
 
 ### Likely clean resolution paths
 
-1. patch or fork the sandbox pod generation path so proxy-mode sandboxes get the required `/run/netns` mount and privilege contract automatically
-2. adopt a more native OpenShell deployment model where this host/runtime assumption is already satisfied
+1. continue using the OpenShell Python SDK custom-create wrapper as the interim no-fork solution
+2. patch or fork the sandbox pod generation path so proxy-mode sandboxes get the required `/run/netns` mount and privilege contract automatically
+3. adopt a more native OpenShell deployment model where this host/runtime assumption is already satisfied
 
 Until one of those is chosen, later phases should treat the sandbox patch as a temporary exception, not as the desired steady state
 
@@ -71,10 +86,8 @@ Do these in order:
 
 1. make supervisor provisioning part of the expected foundation bootstrap path
 2. keep the local gateway registration bootstrap path, but document it as a temporary transport layer rather than a feature path
-3. investigate and reduce the privileged sandbox patch into either:
-   - a host/runtime prerequisite fix, or
-   - an explicit supported sandbox-class contract
-4. if step 3 cannot be resolved without changing upstream sandbox pod generation, treat that as a fork-trigger candidate
+3. decide whether the Python SDK custom-create wrapper is an acceptable interim substrate contract for upcoming phases
+4. if stock CLI `CreateSandbox` support becomes mandatory soon, treat missing `/run/netns` pod-template support as a fork-trigger candidate
 
 Do not start Telegram or OpenClaw implementation work until item 3 is understood better.
 
@@ -90,7 +103,7 @@ The following are now considered stable enough to build on:
 The following are not yet clean enough to build on as final platform behavior:
 
 - plaintext local gateway metadata/tunnel registration
-- post-create sandbox patch for network namespace support
+- stock CLI `CreateSandbox` path lacking the required `/run/netns` pod-template support on this host model
 - workstation-side supervisor build/install dependency
 
 ## Validation checklist
