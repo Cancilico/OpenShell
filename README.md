@@ -11,6 +11,10 @@ Current phase:
 - external dedicated host model
 - separate browser workbench model
 
+Current GitHub publishing exception:
+- cluster integration currently publishes from branch `cancilico-external-runtime` on `Cancilico/OpenShell`
+- this is a temporary bootstrap path until a clean long-term repo/default-branch strategy is chosen
+
 Scope:
 - OpenShell gateway/runtime host bootstrap
 - OpenCode sandbox family

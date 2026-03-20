@@ -31,6 +31,20 @@ Do not fork in phase 1.
 - OpenShell sandbox supervision model
 - community base sandbox images and examples as inputs
 
+## Current publishing exception
+
+The live cluster integration currently points at:
+
+- repo: `https://github.com/Cancilico/OpenShell.git`
+- branch: `cancilico-external-runtime`
+
+Reason:
+
+- the current Cancilico GitHub OpenShell repository already exists as an upstream fork
+- our integration work is being carried on a dedicated branch instead of replacing upstream-oriented `main`
+
+Treat this as a bootstrap exception, not the desired final repo strategy.
+
 ## Fork triggers
 
 Fork upstream OpenShell only if one of these becomes unavoidable:
