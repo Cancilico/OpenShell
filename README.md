@@ -1,0 +1,39 @@
+# cancilico-openshell
+
+External OpenShell runtime host for Cancilico.
+
+This repo is the runtime-side companion to the cluster integration work in `cancilico-virtual-infrastructure-k3s`.
+
+Current phase:
+- phase 1 scaffold complete
+- upstream-first, no fork yet
+- external dedicated host model
+- separate browser workbench model
+
+Scope:
+- OpenShell gateway/runtime host bootstrap
+- OpenCode sandbox family
+- OpenClaw sandbox family
+- Telegram mirror layering on top of OpenCode sandboxes
+- `flex` and `hardened` sandbox classes
+
+Repo map:
+- `docs/` - design notes, upstream consumption, runbooks
+- `bootstrap/host/` - host bootstrap assets
+- `gateway/` - OpenShell gateway values, wrappers, manifest notes
+- `images/openshell-opencode/` - OpenCode sandbox image family
+- `images/openshell-openclaw/` - OpenClaw sandbox image family
+- `policies/hardened/` - hardened sandbox policy bundles
+- `policies/flex/` - flex sandbox policy bundles
+- `profiles/opencode/` - OpenCode runtime profiles
+- `profiles/openclaw/` - OpenClaw runtime profiles
+- `scripts/` - validation and operator helpers
+
+Validation:
+
+```bash
+./scripts/validate-phase-1.sh
+```
+
+Next implementation target:
+- phase 2 host provisioning and bootstrap contract
