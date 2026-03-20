@@ -6,6 +6,6 @@ spec:
   type: ExternalName
   externalName: openshell-host.cancilico.dev
   ports:
-    - port: 8080
-      targetPort: 8080
+    - port: 30051
+      targetPort: 30051
       protocol: TCP

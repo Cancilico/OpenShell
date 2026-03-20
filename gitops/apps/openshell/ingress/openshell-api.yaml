@@ -21,4 +21,4 @@ spec:
               service:
                 name: openshell-external
                 port:
-                  number: 8080
+                  number: 30051

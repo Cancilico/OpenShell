@@ -8,7 +8,8 @@ Bring up a working OpenShell gateway on the dedicated host using the pinned upst
 
 Use a bootstrap-friendly configuration first:
 
-- `service.type=ClusterIP`
+- `service.type=NodePort`
+- `service.nodePort=30051`
 - `disableTls=true`
 - `disableGatewayAuth=true`
 
@@ -53,7 +54,7 @@ bash scripts/validate-gateway-host.sh
 - healthy gateway pod
 - healthy `agent-sandbox-controller` pod
 - CRD `sandboxes.agents.x-k8s.io`
-- service `openshell` reachable inside the host cluster
+- service `openshell` reachable inside the host cluster and exposed on host port `30051`
 - generated rendered values file under `/opt/cancilico-openshell/runtime/`
 
 ## Follow-on
