@@ -47,3 +47,9 @@ Expected result:
 - phase 1 scaffold is in place
 - upstream refs are documented
 - next work can start on host provisioning without repo churn
+
+## Follow-on
+
+Phase 2 begins by satisfying the host contract in:
+
+- `bootstrap/host/openshell-host-contract.md`

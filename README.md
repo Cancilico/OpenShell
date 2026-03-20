@@ -6,6 +6,7 @@ This repo is the runtime-side companion to the cluster integration work in `canc
 
 Current phase:
 - phase 1 scaffold complete
+- phase 2 host provisioning contract in progress
 - upstream-first, no fork yet
 - external dedicated host model
 - separate browser workbench model
@@ -36,4 +37,4 @@ Validation:
 ```
 
 Next implementation target:
-- phase 2 host provisioning and bootstrap contract
+- phase 3 gateway bring-up on the dedicated host
