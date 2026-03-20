@@ -19,6 +19,7 @@ Scope:
 - `flex` and `hardened` sandbox classes
 
 Repo map:
+- `gitops/apps/openshell/` - cluster-facing bridge and ingress package for Argo
 - `docs/` - design notes, upstream consumption, runbooks
 - `bootstrap/host/` - host bootstrap assets
 - `gateway/` - OpenShell gateway values, wrappers, manifest notes
@@ -37,4 +38,4 @@ Validation:
 ```
 
 Next implementation target:
-- phase 3 gateway bring-up on the dedicated host
+- phase 5 OpenCode sandbox image and profile family

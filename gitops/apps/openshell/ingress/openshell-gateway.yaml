@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: openshell-gateway
+  annotations:
+    argocd.argoproj.io/sync-wave: "20"
+    traefik.ingress.kubernetes.io/router.middlewares: auth-oathkeeper-browser-auth@kubernetescrd
+    cert-manager.io/cluster-issuer: letsencrypt-production
+spec:
+  tls:
+    - hosts:
+        - openshell.cancilico.dev
+      secretName: openshell-cancilico-dev-tls
+  rules:
+    - host: openshell.cancilico.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: openshell-external
+                port:
+                  number: 8080

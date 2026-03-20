@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: openshell
+
+resources:
+  - bridges/openshell-external.yaml
+  - ingress/openshell-api.yaml
+  - ingress/openshell-gateway.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: openshell
+    includeSelectors: false
+    includeTemplates: true
