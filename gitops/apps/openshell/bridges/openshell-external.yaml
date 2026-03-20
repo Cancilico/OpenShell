@@ -8,12 +8,15 @@ spec:
       targetPort: 8080
       protocol: TCP
 ---
-apiVersion: v1
-kind: Endpoints
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
 metadata:
-  name: openshell-external
-subsets:
+  name: openshell-external-1
+  labels:
+    kubernetes.io/service-name: openshell-external
+addressType: IPv4
+ports:
+  - port: 8080
+endpoints:
   - addresses:
-      - ip: 116.203.158.110
-    ports:
-      - port: 8080
+      - 116.203.158.110
