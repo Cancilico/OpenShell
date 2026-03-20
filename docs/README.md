@@ -4,3 +4,4 @@
 - `upstream-consumption.md` - how this repo uses upstream OpenShell without forking yet
 - `runbooks/phase-1-bootstrap.md` - phase 1 checklist and validation steps
 - `runbooks/phase-2-host-provisioning.md` - host contract and handoff into gateway bring-up
+- `runbooks/phase-3-gateway-bringup.md` - gateway bootstrap on the dedicated host

@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/nvidia/openshell/gateway
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+server:
+  sandboxNamespace: openshell
+  sandboxImage: ghcr.io/nvidia/openshell-community/sandboxes/base:latest
+  grpcEndpoint: http://openshell.openshell.svc.cluster.local:8080
+  sshGatewayHost: 127.0.0.1
+  sshGatewayPort: 8080
+  sshHandshakeSecret: CHANGE_ME
+  hostGatewayIP: 127.0.0.1
+  disableGatewayAuth: true
+  disableTls: true
+
+networkPolicy:
+  enabled: true
