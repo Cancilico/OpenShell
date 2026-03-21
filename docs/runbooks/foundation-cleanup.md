@@ -22,13 +22,13 @@ Why this is still debt:
 
 Current state:
 
-- `scripts/register-host-gateway.sh` generates local gateway metadata
-- it relies on an SSH local port forward and a synthetic `edge_token`
+- `scripts/ensure-gateway-tunnel.sh` provides a local SSH port forward to the host gateway
+- the current flex flow talks directly to `127.0.0.1:33051` through the Python SDK
 
 Why this is still debt:
 
 - this is a workable bootstrap path, not the final operator experience
-- the final design should use a cleaner gateway registration/auth story
+- the final design should use a cleaner gateway registration/auth story that does not depend on a workstation-local tunnel
 
 ### 3. Sandbox pod-generation mismatch on the native create path
 
@@ -67,7 +67,7 @@ We do not need a fork yet.
 The current cleanest no-fork substrate contract is:
 
 - dedicated host foundation bootstrap installs the supervisor binary from the published upstream cluster image
-- local bootstrap gateway metadata/tunnel provides temporary operator access
+- local SSH tunnel provides temporary operator access to the host gateway endpoint
 - sandbox creation for proxy-mode sandboxes goes through the OpenShell Python SDK with a custom `pod_template`
 
 This is not the final UX, but it is a reproducible no-fork foundation.
@@ -102,7 +102,7 @@ The following are now considered stable enough to build on:
 
 The following are not yet clean enough to build on as final platform behavior:
 
-- plaintext local gateway metadata/tunnel registration
+- local SSH tunnel dependency for operator access
 - stock CLI `CreateSandbox` path lacking the required `/run/netns` pod-template support on this host model
 - supervisor install still being an explicit post-provision step instead of a built-in host bootstrap step
 

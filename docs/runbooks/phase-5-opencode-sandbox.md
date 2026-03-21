@@ -40,7 +40,7 @@ docker buildx build --builder oci-builder \
 
 ```bash
 ./scripts/install-supervisor-on-host.sh
-./scripts/register-host-gateway.sh
+./scripts/ensure-gateway-tunnel.sh
 ./scripts/install-openshell-sdk.sh >/dev/null
 ```
 
@@ -63,7 +63,7 @@ Current note:
 
 ## Current known bootstrap exceptions
 
-- local CLI access uses a generated plaintext gateway metadata+tunnel helper rather than a clean registered remote gateway flow
+- local operator access still relies on an SSH local port-forward to the host gateway
 - sandbox creation now works cleanly for the flex path via the OpenShell Python SDK with a custom `pod_template`
 - supervisor binary is now installed through a dedicated helper that extracts it from the published upstream cluster image, but it is still side-loaded onto the host at `/opt/openshell/bin/openshell-sandbox`
 - stock CLI `openshell sandbox create` still does not express the required pod template for this host model
