@@ -18,17 +18,16 @@ Why this is still debt:
 - it is reproducible now, but still not part of a single host bootstrap story
 - the host still relies on an explicit post-provision install step rather than provisioning the supervisor as part of the first-class bootstrap flow
 
-### 2. Gateway registration still uses a bootstrap-local plaintext tunnel
+### 2. Gateway access is still plaintext and bootstrap-oriented
 
 Current state:
 
-- `scripts/ensure-gateway-tunnel.sh` provides a local SSH port forward to the host gateway
-- the current flex flow talks directly to `127.0.0.1:33051` through the Python SDK
+- direct operator access now targets `openshell-host.cancilico.dev:30051`
+- access is limited by host firewall to Cancilico k3s nodes plus admin source IPs
 
 Why this is still debt:
 
-- this is a workable bootstrap path, not the final operator experience
-- the final design should use a cleaner gateway registration/auth story that does not depend on a workstation-local tunnel
+- this removes the workstation-local tunnel dependency, but the endpoint is still plaintext and admin-IP gated rather than using a cleaner long-term auth/registration flow
 
 ### 3. Sandbox pod-generation mismatch on the native create path
 
@@ -67,7 +66,7 @@ We do not need a fork yet.
 The current cleanest no-fork substrate contract is:
 
 - dedicated host foundation bootstrap installs the supervisor binary from the published upstream cluster image
-- local SSH tunnel provides temporary operator access to the host gateway endpoint
+- direct admin-IP access reaches the host gateway endpoint at `openshell-host.cancilico.dev:30051`
 - sandbox creation for proxy-mode sandboxes goes through the OpenShell Python SDK with a custom `pod_template`
 
 This is not the final UX, but it is a reproducible no-fork foundation.
@@ -102,7 +101,7 @@ The following are now considered stable enough to build on:
 
 The following are not yet clean enough to build on as final platform behavior:
 
-- local SSH tunnel dependency for operator access
+- plaintext host gateway endpoint for operator access
 - stock CLI `CreateSandbox` path lacking the required `/run/netns` pod-template support on this host model
 - supervisor install still being an explicit post-provision step instead of a built-in host bootstrap step
 

@@ -16,7 +16,6 @@ Foundation scripts:
 Phase 5 scripts:
 - `install-openshell-sdk.sh`
 - `install-openshell-cli.sh`
-- `ensure-gateway-tunnel.sh`
 - `create-sandbox-via-sdk.py`
 - `start-opencode-in-sandbox.sh`
 - `validate-opencode-sandbox.sh`

@@ -7,10 +7,9 @@ source "${ROOT_DIR}/profiles/opencode/flex.env"
 
 REMOTE_HOST="${REMOTE_HOST:-root@116.203.158.110}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/cancilico_k3s_ed25519}"
-GATEWAY_ENDPOINT="${GATEWAY_ENDPOINT:-127.0.0.1:33051}"
+GATEWAY_ENDPOINT="${GATEWAY_ENDPOINT:-openshell-host.cancilico.dev:30051}"
 
 "${ROOT_DIR}/scripts/install-supervisor-on-host.sh"
-"${ROOT_DIR}/scripts/ensure-gateway-tunnel.sh"
 PYTHON_BIN="$(${ROOT_DIR}/scripts/install-openshell-sdk.sh)"
 
 ssh -i "${SSH_KEY}" "${REMOTE_HOST}" \

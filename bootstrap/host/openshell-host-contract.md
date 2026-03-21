@@ -71,7 +71,9 @@ Optional but recommended:
 Allow:
 
 - SSH from admin IPs only
-- gateway node port `30051/tcp` from Cancilico k3s node public IPs only
+- gateway node port `30051/tcp` from:
+  - Cancilico k3s node public IPs
+  - operator admin source IPs
 
 Do not expose broader public ingress yet.
 

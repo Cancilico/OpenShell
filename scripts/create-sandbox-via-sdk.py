@@ -57,7 +57,7 @@ def build_spec(name: str, image: str) -> datamodel_pb2.SandboxSpec:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--endpoint", default="127.0.0.1:33051")
+    parser.add_argument("--endpoint", default="openshell-host.cancilico.dev:30051")
     parser.add_argument("--name", required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--timeout-seconds", type=float, default=300.0)
