@@ -11,12 +11,12 @@ Pause later feature phases and focus on making the OpenShell substrate itself cl
 Current state:
 
 - the OpenShell sandbox supervisor must exist at `/opt/openshell/bin/openshell-sandbox`
-- we currently provide it through `scripts/build-supervisor-binary.sh` and `scripts/install-supervisor-on-host.sh`
+- we currently provide it through `scripts/install-supervisor-on-host.sh`, which now extracts the binary from the published upstream cluster image directly on the host
 
 Why this is still debt:
 
-- it is reproducible now, but not yet part of a single host bootstrap story
-- the dedicated host is not yet self-sufficient without a workstation-side build/install step
+- it is reproducible now, but still not part of a single host bootstrap story
+- the host still relies on an explicit post-provision install step rather than provisioning the supervisor as part of the first-class bootstrap flow
 
 ### 2. Gateway registration still uses a bootstrap-local plaintext tunnel
 
@@ -36,7 +36,7 @@ Current state:
 
 - the native OpenShell CLI `CreateSandbox` path still generates a pod template that is missing the `/run/netns` host mount needed for proxy-mode sandboxes on this host model
 - we now avoid the old post-create patch in the normal flex flow by creating the sandbox through the OpenShell Python SDK with a custom `pod_template`
-- the old `scripts/patch-sandbox-privileged.sh` remains as a fallback/debug helper only
+- the deprecated post-create patch helper has been removed from the normal operator flow
 
 Why this is still debt:
 
@@ -66,7 +66,7 @@ We do not need a fork yet.
 
 The current cleanest no-fork substrate contract is:
 
-- dedicated host bootstrap installs the supervisor binary
+- dedicated host foundation bootstrap installs the supervisor binary from the published upstream cluster image
 - local bootstrap gateway metadata/tunnel provides temporary operator access
 - sandbox creation for proxy-mode sandboxes goes through the OpenShell Python SDK with a custom `pod_template`
 
@@ -104,7 +104,7 @@ The following are not yet clean enough to build on as final platform behavior:
 
 - plaintext local gateway metadata/tunnel registration
 - stock CLI `CreateSandbox` path lacking the required `/run/netns` pod-template support on this host model
-- workstation-side supervisor build/install dependency
+- supervisor install still being an explicit post-provision step instead of a built-in host bootstrap step
 
 ## Validation checklist
 

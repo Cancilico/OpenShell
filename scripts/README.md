@@ -17,7 +17,6 @@ Phase 5 scripts:
 - `install-openshell-sdk.sh`
 - `install-openshell-cli.sh`
 - `register-host-gateway.sh`
-- `patch-sandbox-privileged.sh` (fallback/debug only)
 - `create-sandbox-via-sdk.py`
 - `start-opencode-in-sandbox.sh`
 - `validate-opencode-sandbox.sh`

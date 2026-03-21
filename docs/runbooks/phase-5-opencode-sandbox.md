@@ -65,7 +65,7 @@ Current note:
 
 - local CLI access uses a generated plaintext gateway metadata+tunnel helper rather than a clean registered remote gateway flow
 - sandbox creation now works cleanly for the flex path via the OpenShell Python SDK with a custom `pod_template`
-- supervisor binary is now installed through a dedicated helper, but still side-loaded onto the host at `/opt/openshell/bin/openshell-sandbox`
+- supervisor binary is now installed through a dedicated helper that extracts it from the published upstream cluster image, but it is still side-loaded onto the host at `/opt/openshell/bin/openshell-sandbox`
 - stock CLI `openshell sandbox create` still does not express the required pod template for this host model
 
 Treat all three as temporary bootstrap exceptions, not final platform design.
