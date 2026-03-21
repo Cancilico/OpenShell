@@ -29,6 +29,8 @@ This is the contract between:
 - single-node k3s server installed and enabled
 - `traefik` disabled in the dedicated host cluster
 - `servicelb` disabled in the dedicated host cluster
+- OpenShell supervisor binary installed at `/opt/openshell/bin/openshell-sandbox` during first-boot host provisioning
+- host-local reinstall helper present at `/usr/local/sbin/install-openshell-supervisor.sh`
 - kubeconfig available to operators on-host
 - persistent directory for runtime and bootstrap state
 - space reserved for:
@@ -42,7 +44,12 @@ This is the contract between:
 - `/opt/cancilico-openshell/bootstrap/`
 - `/opt/cancilico-openshell/runtime/`
 - `/opt/cancilico-openshell/charts/`
+- `/opt/openshell/bin/`
 - `/var/lib/rancher/k3s/server/manifests/`
+
+## Required host markers
+
+- `/opt/cancilico-openshell/runtime/openshell-sandbox.sha256`
 
 ## Required packages
 

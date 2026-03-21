@@ -34,6 +34,9 @@ Expected provisioning assets:
 
 - confirm SSH access from admin source IPs
 - confirm k3s is healthy locally
+- confirm `/opt/openshell/bin/openshell-sandbox` exists
+- confirm `/usr/local/sbin/install-openshell-supervisor.sh` exists
+- confirm `/opt/cancilico-openshell/runtime/openshell-sandbox.sha256` exists
 - confirm required directories exist
 - confirm gateway port exposure matches the expected restricted source set
 

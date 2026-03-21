@@ -34,6 +34,7 @@ source_sha=$(sha256sum "${source_bin}" | awk '{print $1}')
 target_sha=$(sha256sum "${target_bin}" 2>/dev/null | awk '{print $1}')
 
 if [ -n "${target_sha}" ] && [ "${target_sha}" = "${source_sha}" ]; then
+  sha256sum "${target_bin}" > /opt/cancilico-openshell/runtime/openshell-sandbox.sha256
   printf 'supervisor binary already installed on host\n'
   exit 0
 fi

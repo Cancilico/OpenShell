@@ -11,12 +11,13 @@ Pause later feature phases and focus on making the OpenShell substrate itself cl
 Current state:
 
 - the OpenShell sandbox supervisor must exist at `/opt/openshell/bin/openshell-sandbox`
-- we currently provide it through `scripts/install-supervisor-on-host.sh`, which now extracts the binary from the published upstream cluster image directly on the host
+- first-boot host bootstrap now installs it from the published upstream cluster image
+- `scripts/install-supervisor-on-host.sh` remains as a reconciliation helper for already-provisioned hosts
 
 Why this is still debt:
 
-- it is reproducible now, but still not part of a single host bootstrap story
-- the host still relies on an explicit post-provision install step rather than provisioning the supervisor as part of the first-class bootstrap flow
+- this is much cleaner now, and new hosts get it during first boot
+- the remaining debt is that the supervisor still comes from a side-loaded host path rather than an image-local sandbox contract
 
 ### 2. Gateway access is still plaintext and bootstrap-oriented
 
@@ -65,7 +66,7 @@ We do not need a fork yet.
 
 The current cleanest no-fork substrate contract is:
 
-- dedicated host foundation bootstrap installs the supervisor binary from the published upstream cluster image
+- dedicated host first-boot bootstrap installs the supervisor binary from the published upstream cluster image
 - direct admin-IP access reaches the host gateway endpoint at `openshell-host.cancilico.dev:30051`
 - sandbox creation for proxy-mode sandboxes goes through the OpenShell Python SDK with a custom `pod_template`
 
@@ -103,7 +104,7 @@ The following are not yet clean enough to build on as final platform behavior:
 
 - plaintext host gateway endpoint for operator access
 - stock CLI `CreateSandbox` path lacking the required `/run/netns` pod-template support on this host model
-- supervisor install still being an explicit post-provision step instead of a built-in host bootstrap step
+- reliance on the host-side supervisor side-load model itself
 
 ## Validation checklist
 
