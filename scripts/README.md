@@ -20,6 +20,11 @@ Phase 5 scripts:
 - `start-opencode-in-sandbox.sh`
 - `validate-opencode-sandbox.sh`
 
+Phase 6 scripts:
+- `sync-repo-in-sandbox.sh`
+- `start-telegram-mirror-in-sandbox.sh`
+- `validate-telegram-mirror.sh`
+
 Bootstrap helpers:
 - `build-supervisor-binary.sh`
 - `install-supervisor-on-host.sh`

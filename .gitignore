@@ -6,3 +6,4 @@ build/
 vendor/
 .venv-sdk/
 __pycache__/
+.local/

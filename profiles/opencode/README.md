@@ -7,6 +7,7 @@ Current profile files:
 - `hardened.env`
 - `create-flex.sh`
 - `create-hardened.sh`
+- `telegram-infra.env.example`
 
 These are Cancilico operator profiles, not upstream OpenShell-native profile objects.
 
