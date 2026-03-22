@@ -12,4 +12,4 @@ printf -v CODE_SERVER_CMD 'env CODE_SERVER_PORT=%q code-server-start %q' \
   "${WORKDIR}"
 
 ssh -i "${SSH_KEY}" "${REMOTE_HOST}" \
-  "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml && kubectl exec -n openshell ${SANDBOX_NAME} -- bash -lc $(printf %q "set -euo pipefail; tmux kill-session -t code-server >/dev/null 2>&1 || true; : > /tmp/code-server.log; tmux new-session -d -s code-server ${CODE_SERVER_CMD@Q}; sleep 3; tmux list-sessions | grep code-server || true; cat /tmp/code-server.log || true; pgrep -af code-server || true")"
+  "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml && kubectl exec -n openshell ${SANDBOX_NAME} -- bash -lc $(printf %q "set -euo pipefail; mkdir -p /sandbox/logs; tmux kill-session -t code-server >/dev/null 2>&1 || true; : > /sandbox/logs/code-server.log; tmux new-session -d -s code-server ${CODE_SERVER_CMD@Q}; sleep 3; tmux list-sessions | grep code-server || true; cat /sandbox/logs/code-server.log || true; pgrep -af code-server || true")"
