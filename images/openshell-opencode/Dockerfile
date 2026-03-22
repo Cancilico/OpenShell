@@ -2,9 +2,11 @@
 
 ARG BASE_IMAGE=ghcr.io/nvidia/openshell-community/sandboxes/base:latest
 ARG OPENCODE_TELEGRAM_MIRROR_REF=master
+ARG CODE_SERVER_VERSION=4.103.2
 FROM ${BASE_IMAGE}
 
 ARG OPENCODE_TELEGRAM_MIRROR_REF
+ARG CODE_SERVER_VERSION
 
 USER root
 
@@ -23,6 +25,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN curl -fsSL https://bun.sh/install | bash \
     && ln -sf /root/.bun/bin/bun /usr/local/bin/bun
 
+RUN curl -fsSL "https://github.com/coder/code-server/releases/download/v${CODE_SERVER_VERSION}/code-server-${CODE_SERVER_VERSION}-linux-amd64.tar.gz" -o /tmp/code-server.tgz \
+    && tar -xzf /tmp/code-server.tgz -C /opt \
+    && ln -sf "/opt/code-server-${CODE_SERVER_VERSION}-linux-amd64/bin/code-server" /usr/local/bin/code-server \
+    && rm -f /tmp/code-server.tgz
+
 RUN git clone --depth 1 --branch "${OPENCODE_TELEGRAM_MIRROR_REF}" \
     "https://github.com/ajoslin/opencode-telegram-mirror.git" /opt/opencode-telegram-mirror \
     && cd /opt/opencode-telegram-mirror \
@@ -32,11 +39,12 @@ RUN git clone --depth 1 --branch "${OPENCODE_TELEGRAM_MIRROR_REF}" \
 COPY policies/flex/opencode.yaml /etc/openshell/policy.yaml
 COPY images/openshell-opencode/opencode-start.sh /usr/local/bin/opencode-start
 COPY images/openshell-opencode/opencode-telegram-mirror-start.sh /usr/local/bin/opencode-telegram-mirror-start
+COPY images/openshell-opencode/code-server-start.sh /usr/local/bin/code-server-start
 
 RUN printf '%s\n' '#!/usr/bin/env bash' 'exec /usr/local/bin/bun run /opt/opencode-telegram-mirror/src/main.ts "$@"' > /usr/local/bin/opencode-telegram-mirror \
-    && chmod +x /usr/local/bin/opencode-telegram-mirror /usr/local/bin/opencode-start /usr/local/bin/opencode-telegram-mirror-start \
-    && mkdir -p /sandbox/.opencode /sandbox/.local/bin /sandbox/workspace \
-    && chown -R sandbox:sandbox /sandbox/.opencode /sandbox/.local /sandbox/workspace
+    && chmod +x /usr/local/bin/opencode-telegram-mirror /usr/local/bin/opencode-start /usr/local/bin/opencode-telegram-mirror-start /usr/local/bin/code-server-start \
+    && mkdir -p /sandbox/.opencode /sandbox/.local/bin /sandbox/workspace /sandbox/.config/code-server /sandbox/.local/share/code-server \
+    && chown -R sandbox:sandbox /sandbox/.opencode /sandbox/.local /sandbox/workspace /sandbox/.config /sandbox/.local/share/code-server
 
 USER sandbox
 

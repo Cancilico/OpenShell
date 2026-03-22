@@ -32,6 +32,9 @@ Phase 7 scripts:
 - `prepare-cvision-sandbox.sh`
 - `connect-cvision-vscode.sh`
 - `connect-cvision-cursor.sh`
+- `start-code-server-in-sandbox.sh`
+- `validate-code-server-sandbox.sh`
+- `forward-code-server-cvision.sh`
 
 Bootstrap helpers:
 - `build-supervisor-binary.sh`

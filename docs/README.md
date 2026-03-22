@@ -7,4 +7,6 @@
 - `runbooks/phase-3-gateway-bringup.md` - gateway bootstrap on the dedicated host
 - `runbooks/phase-5-opencode-sandbox.md` - first OpenCode sandbox image and validation flow
 - `runbooks/phase-6-telegram-mirror.md` - first Telegram-backed OpenCode sandbox flow
+- `runbooks/phase-7-desktop-attach.md` - first-class desktop attach path for `cvision`
+- `runbooks/phase-7-browser-fallback.md` - sandbox-hosted browser editor fallback for `cvision`
 - `runbooks/foundation-cleanup.md` - current substrate debt and cleanup order before later phases
