@@ -1,0 +1,30 @@
+replicaCount: 1
+
+image:
+  repository: registry.cancilico.dev/openshell-gateway
+  tag: 0.0.11-cancilico1
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 8080
+  nodePort: 30051
+
+server:
+  sandboxNamespace: openshell
+  sandboxImage: registry.cancilico.dev/openshell-opencode:0.1.2
+  grpcEndpoint: https://openshell.openshell.svc.cluster.local:8080
+  sshGatewayHost: openshell-host.cancilico.dev
+  sshGatewayPort: 30051
+  sshHandshakeSecret: CHANGE_ME
+  hostGatewayIP: 127.0.0.1
+  disableGatewayAuth: false
+  disableTls: false
+
+  tls:
+    certSecretName: openshell-server-tls
+    clientCaSecretName: openshell-server-client-ca
+    clientTlsSecretName: openshell-client-tls
+
+networkPolicy:
+  enabled: true

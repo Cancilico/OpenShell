@@ -4,6 +4,20 @@ set -euo pipefail
 REMOTE_HOST="${REMOTE_HOST:-root@116.203.158.110}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/cancilico_k3s_ed25519}"
 SUPERVISOR_SOURCE_IMAGE="${SUPERVISOR_SOURCE_IMAGE:-ghcr.io/nvidia/openshell/cluster:latest}"
+SUPERVISOR_SOURCE_MODE="${SUPERVISOR_SOURCE_MODE:-image}"
+
+if [ "${SUPERVISOR_SOURCE_MODE}" = "build" ]; then
+  ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  OUTPUT_DIR="${OUTPUT_DIR:-${ROOT_DIR}/tmp/supervisor}"
+
+  if [ ! -f "${OUTPUT_DIR}/openshell-sandbox" ]; then
+    "${ROOT_DIR}/scripts/build-supervisor-binary.sh"
+  fi
+
+  scp -i "${SSH_KEY}" "${OUTPUT_DIR}/openshell-sandbox" "${REMOTE_HOST}:/tmp/openshell-sandbox"
+  ssh -i "${SSH_KEY}" "${REMOTE_HOST}" "install -m 0755 /tmp/openshell-sandbox /opt/openshell/bin/openshell-sandbox && rm -f /tmp/openshell-sandbox && sha256sum /opt/openshell/bin/openshell-sandbox > /opt/cancilico-openshell/runtime/openshell-sandbox.sha256 && /opt/openshell/bin/openshell-sandbox --version"
+  exit 0
+fi
 
 ssh -i "${SSH_KEY}" "${REMOTE_HOST}" "SUPERVISOR_SOURCE_IMAGE='${SUPERVISOR_SOURCE_IMAGE}' bash -s" <<'EOF'
 set -euo pipefail

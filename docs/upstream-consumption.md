@@ -10,7 +10,7 @@ Do not fork in phase 1.
 
 - OpenShell:
   - repo: `https://github.com/NVIDIA/OpenShell.git`
-  - ref: `5e4d0a0b6121643b538a5776fe5c60c27c858849`
+  - ref: `4878b9b086d6af9c24e93de14ff644652086f30c`
 - OpenShell Community:
   - repo: `https://github.com/NVIDIA/OpenShell-Community.git`
   - ref: `88812df7c77c3ca995629dd7cd18904de7fa988a`

@@ -25,6 +25,14 @@ Phase 6 scripts:
 - `start-telegram-mirror-in-sandbox.sh`
 - `validate-telegram-mirror.sh`
 
+Phase 7 scripts:
+- `bootstrap-gateway-mtls-on-host.sh`
+- `register-mtls-gateway.sh`
+- `validate-desktop-attach.sh`
+- `prepare-cvision-sandbox.sh`
+- `connect-cvision-vscode.sh`
+- `connect-cvision-cursor.sh`
+
 Bootstrap helpers:
 - `build-supervisor-binary.sh`
 - `install-supervisor-on-host.sh`

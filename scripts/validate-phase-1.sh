@@ -34,7 +34,7 @@ for rel in "${required_paths[@]}"; do
   fi
 done
 
-if ! grep -q '5e4d0a0b6121643b538a5776fe5c60c27c858849' "${ROOT_DIR}/docs/upstream-consumption.md"; then
+if ! grep -q '4878b9b086d6af9c24e93de14ff644652086f30c' "${ROOT_DIR}/docs/upstream-consumption.md"; then
   printf 'missing upstream OpenShell pin in docs/upstream-consumption.md\n'
   missing=1
 fi

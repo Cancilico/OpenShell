@@ -57,13 +57,17 @@ def build_spec(name: str, image: str) -> datamodel_pb2.SandboxSpec:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--gateway")
     parser.add_argument("--endpoint", default="openshell-host.cancilico.dev:30051")
     parser.add_argument("--name", required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--timeout-seconds", type=float, default=300.0)
     args = parser.parse_args()
 
-    client = SandboxClient(args.endpoint)
+    if args.gateway:
+        client = SandboxClient.from_active_cluster(cluster=args.gateway, timeout=args.timeout_seconds)
+    else:
+        client = SandboxClient(args.endpoint, timeout=args.timeout_seconds)
 
     try:
         client.delete(args.name)

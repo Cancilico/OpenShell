@@ -12,7 +12,8 @@ if [ ! -d "${WORK_DIR}/.git" ]; then
   git clone https://github.com/NVIDIA/OpenShell.git "${WORK_DIR}"
 fi
 
-git -C "${WORK_DIR}" fetch --all --tags
+git -C "${WORK_DIR}" fetch --all --tags || true
+git -C "${WORK_DIR}" fetch origin --tags --force
 git -C "${WORK_DIR}" checkout "${UPSTREAM_REF}"
 
 docker buildx build \

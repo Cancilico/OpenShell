@@ -13,7 +13,12 @@ SANDBOX_COMMAND="${SANDBOX_COMMAND_OVERRIDE:-${SANDBOX_COMMAND}}"
 
 REMOTE_HOST="${REMOTE_HOST:-root@116.203.158.110}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/cancilico_k3s_ed25519}"
+GATEWAY_NAME="${GATEWAY_NAME:-cancilico-host}"
 GATEWAY_ENDPOINT="${GATEWAY_ENDPOINT:-openshell-host.cancilico.dev:30051}"
+
+if [ "${GATEWAY_NAME}" = "cancilico-host" ]; then
+  export SUPERVISOR_SOURCE_MODE="${SUPERVISOR_SOURCE_MODE:-build}"
+fi
 
 "${ROOT_DIR}/scripts/install-supervisor-on-host.sh"
 PYTHON_BIN="$(${ROOT_DIR}/scripts/install-openshell-sdk.sh)"
@@ -22,6 +27,7 @@ ssh -i "${SSH_KEY}" "${REMOTE_HOST}" \
   "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml && kubectl delete sandbox ${SANDBOX_NAME} -n openshell --ignore-not-found=true >/dev/null || true"
 
 "${PYTHON_BIN}" "${ROOT_DIR}/scripts/create-sandbox-via-sdk.py" \
+  --gateway "${GATEWAY_NAME}" \
   --endpoint "${GATEWAY_ENDPOINT}" \
   --name "${SANDBOX_NAME}" \
   --image "${SANDBOX_IMAGE}"

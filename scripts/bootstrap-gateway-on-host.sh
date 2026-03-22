@@ -24,6 +24,7 @@ fi
 
 OPEN_SHELL_REF="$(awk '/^    ref:/ {print $2; exit}' "${ROOT_DIR}/gateway/values/upstream-lock.yaml")"
 git -C "${UPSTREAM_DIR}" fetch --all --tags
+git -C "${UPSTREAM_DIR}" fetch origin --tags --force
 git -C "${UPSTREAM_DIR}" checkout "${OPEN_SHELL_REF}"
 
 SSH_HANDSHAKE_SECRET_FILE="${RUNTIME_DIR}/ssh-handshake-secret.txt"
