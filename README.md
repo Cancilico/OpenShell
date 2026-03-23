@@ -20,6 +20,7 @@ Scope:
 - OpenCode sandbox family
 - OpenClaw sandbox family
 - developer sandbox archetype with multiple repos + one OpenClaw control plane
+- active devbox OpenCode workflows for `cvision`, `infra`, `knowledge_base`, and `agent_meta`
 - Telegram mirror layering on top of OpenCode sandboxes
 - `flex` and `hardened` sandbox classes
 
