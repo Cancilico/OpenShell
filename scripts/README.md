@@ -36,6 +36,10 @@ Phase 7 scripts:
 - `validate-code-server-sandbox.sh`
 - `forward-code-server-cvision.sh`
 
+Phase 8 scripts:
+- `start-openclaw-in-sandbox.sh`
+- `validate-openclaw-sandbox.sh`
+
 Bootstrap helpers:
 - `build-supervisor-binary.sh`
 - `install-supervisor-on-host.sh`

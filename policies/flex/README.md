@@ -8,3 +8,4 @@ Planned use:
 
 Current bundle:
 - `opencode.yaml`
+- `openclaw.yaml`

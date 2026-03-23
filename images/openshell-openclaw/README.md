@@ -1,12 +1,25 @@
 # OpenClaw Sandbox Image
 
-Target image family for OpenClaw sandboxes on OpenShell.
+Custom OpenShell sandbox image for OpenClaw.
 
-Planned contents:
-- Dockerfile or build inputs derived from OpenShell community base
-- OpenClaw tooling and helpers
-- runtime wrapper scripts
+Current additions on top of the OpenShell community base image:
 
-Validation target for a later phase:
-- build image successfully
-- launch a sandbox profile successfully
+- `openclaw@2026.3.11`
+- `tmux`
+- `jq`
+- `ripgrep`
+- `openclaw-start` helper that onboards and starts the local OpenClaw gateway
+
+Default image policy:
+
+- `policies/flex/openclaw.yaml`
+
+Build example:
+
+```bash
+docker buildx build --builder oci-builder \
+  --file images/openshell-openclaw/Dockerfile \
+  --provenance=false --sbom=false \
+  --output type=image,name=registry.cancilico.dev/openshell-openclaw:0.1.0,push=true,oci-mediatypes=true \
+  .
+```
