@@ -33,12 +33,12 @@ docker buildx build --builder oci-builder \
 ### 3. Local browser path via OpenShell port forwarding
 
 ```bash
-openshell forward start -g cancilico-host 18791 cancilico-openclaw-flex
+./scripts/forward-openclaw-ui.sh cancilico-openclaw-flex
 ```
 
 Then open:
 
-- `http://127.0.0.1:18791/`
+- the printed `http://127.0.0.1:18791/?token=...` URL
 
 ## Initial migration-gap checklist vs current `cancilico-openclaw`
 
@@ -65,4 +65,4 @@ Current proven behavior on `openshell-1`:
 
 Current caveat:
 
-- local browser access through `openshell forward` still needs a follow-up validation pass; sandbox-local HTTP validation is the current proof point
+- this local browser path currently uses SSH local forwarding generated from `openshell sandbox ssh-config`, not OpenShell's own `forward` subcommand
