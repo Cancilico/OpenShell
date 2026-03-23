@@ -33,7 +33,7 @@ docker buildx build --builder oci-builder \
 ```bash
 export SANDBOX_NAME_OVERRIDE=cancilico-opencode-cvision
 export SANDBOX_NAME_OVERRIDE=cancilico-devbox-flex
-export SANDBOX_IMAGE_OVERRIDE=registry.cancilico.dev/openshell-devbox:0.1.0
+export SANDBOX_IMAGE_OVERRIDE=registry.cancilico.dev/openshell-devbox:0.1.2
 GATEWAY_NAME=cancilico-host GITHUB_TOKEN="$(gh auth token)" ./scripts/prepare-cvision-sandbox.sh
 ```
 

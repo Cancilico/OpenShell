@@ -1,0 +1,19 @@
+@media (max-width: 430px) {
+  .main,
+  .terminal-wrap,
+  .terminal-container,
+  .terminal-container .xterm,
+  .terminal-container .xterm-screen {
+    min-width: 0 !important;
+  }
+
+  .main,
+  .terminal-wrap,
+  .terminal-container {
+    overflow-x: hidden !important;
+  }
+
+  .terminal-container .xterm-viewport {
+    overscroll-behavior: contain;
+  }
+}
