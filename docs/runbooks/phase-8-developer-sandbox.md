@@ -33,12 +33,11 @@ The earlier `openshell-openclaw` work remains useful as a runtime proof, but not
 
 - `cancilico-devbox-flex`
 
-## Current repo set
+## Current primary repo
 
 - `cvision_superrepo`
-- `cancilico-virtual-infrastructure-k3s`
-- `knowledge-base`
-- `agent-meta-control`
+
+Additional repos can be synced into the same devbox later on demand.
 
 ## Validation flow
 
@@ -58,14 +57,27 @@ docker buildx build --builder oci-builder \
 ./profiles/devbox/create-flex.sh
 ```
 
-### 3. Sync the repo set
+### 3. Sync the primary repo
 
 ```bash
 export GITHUB_TOKEN=$(gh auth token)
-./scripts/sync-devbox-repos.sh cancilico-devbox-flex
+./scripts/sync-repo-in-sandbox.sh \
+  cancilico-devbox-flex \
+  https://github.com/Cancilico/cvision_superrepo.git \
+  /sandbox/workspace/cvision_superrepo \
+  staging
 ```
 
-### 4. Start browser fallback for the primary repo
+### 4. Start the primary OpenCode service inside the devbox
+
+```bash
+./scripts/start-opencode-in-sandbox.sh \
+  cancilico-devbox-flex \
+  /sandbox/workspace/cvision_superrepo \
+  4096
+```
+
+### 5. Start browser fallback for the primary repo
 
 ```bash
 ./scripts/start-code-server-in-sandbox.sh \
@@ -73,7 +85,21 @@ export GITHUB_TOKEN=$(gh auth token)
   /sandbox/workspace/cvision_superrepo
 ```
 
-### 5. Validate the combined sandbox
+### 6. Optional: move the `cvision` Telegram mirror into the devbox
+
+```bash
+source /workspaces/cancilico-dev-cockpit/.local/dev-cockpit-openbao.env
+ssh -i ~/.ssh/cancilico_k3s_ed25519 root@116.203.158.110 \
+  "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml && kubectl exec -n openshell cancilico-opencode-cvision -- bash -lc 'tmux kill-session -t opencode-telegram-mirror >/dev/null 2>&1 || true; pkill -f opencode-telegram-mirror >/dev/null 2>&1 || true'"
+TELEGRAM_BOT_TOKEN="$TELEGRAM_BOT_TOKEN_CVISION" \
+TELEGRAM_CHAT_ID="$TELEGRAM_CHAT_ID_CVISION" \
+./scripts/start-telegram-mirror-in-sandbox.sh \
+  cancilico-devbox-flex \
+  /sandbox/workspace/cvision_superrepo \
+  4096
+```
+
+### 7. Validate the combined sandbox
 
 ```bash
 ./scripts/validate-devbox-sandbox.sh \
@@ -93,12 +119,13 @@ not:
 
 Expected Hetzner sizing:
 
-- `cpx42` / 16 GB: workable pilot
-- `cpx52` / 32 GB: more realistic for serious daily use with multiple repos and concurrent LLM tooling
+- `cpx42` / 16 GB: workable pilot for one primary repo plus shared orchestration inside the devbox
+- `cpx52` / 32 GB: more realistic once multiple larger repos and concurrent LLM tooling become normal in the same sandbox
 
 ## Current caveats
 
 - this is a first archetype, not a finished productized setup
-- OpenCode is still started as a single long-lived session path here, not yet a polished multi-session supervisor model
-- Telegram mirrors are still tactical and per-project where needed
+- OpenCode currently runs as one primary long-lived session path for the main repo inside the devbox
+- additional repositories should be pulled in on demand rather than eagerly during bootstrap on the current `cpx42` host
+- Telegram mirrors are still tactical and per-project where needed, even when migrating selected projects into the same devbox
 - OpenClaw orchestration behavior across the repo set is not yet implemented beyond co-location in the same sandbox

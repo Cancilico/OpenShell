@@ -44,6 +44,7 @@ Phase 8 scripts:
 
 Developer sandbox scripts:
 - `sync-devbox-repos.sh`
+- `stop-legacy-telegram-mirrors.sh`
 - `prepare-devbox-sandbox.sh`
 - `validate-devbox-sandbox.sh`
 

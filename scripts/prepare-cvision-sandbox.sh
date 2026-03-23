@@ -3,17 +3,12 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-export SANDBOX_NAME_OVERRIDE="cancilico-opencode-cvision"
-"${ROOT_DIR}/profiles/opencode/create-flex.sh"
+"${ROOT_DIR}/scripts/prepare-devbox-sandbox.sh"
 
 if [ -n "${GITHUB_TOKEN:-}" ]; then
-  "${ROOT_DIR}/scripts/sync-repo-in-sandbox.sh" \
-    cancilico-opencode-cvision \
-    https://github.com/Cancilico/cvision_superrepo.git \
-    /sandbox/workspace/cvision_superrepo \
-    staging
+  true
 fi
 
 "${ROOT_DIR}/scripts/validate-desktop-attach.sh" \
-  cancilico-opencode-cvision \
+  cancilico-devbox-flex \
   /sandbox/workspace/cvision_superrepo

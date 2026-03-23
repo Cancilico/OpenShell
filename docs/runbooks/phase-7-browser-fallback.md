@@ -8,7 +8,7 @@ Desktop `VS Code` / `Cursor` remains the default. Browser access is for fresh, e
 
 ## Current sandbox target
 
-- sandbox: `cancilico-opencode-cvision`
+- sandbox: `cancilico-devbox-flex`
 - repo path: `/sandbox/workspace/cvision_superrepo`
 - code-server port in sandbox: `18080`
 
@@ -32,7 +32,8 @@ docker buildx build --builder oci-builder \
 
 ```bash
 export SANDBOX_NAME_OVERRIDE=cancilico-opencode-cvision
-export SANDBOX_IMAGE_OVERRIDE=registry.cancilico.dev/openshell-opencode:0.1.3
+export SANDBOX_NAME_OVERRIDE=cancilico-devbox-flex
+export SANDBOX_IMAGE_OVERRIDE=registry.cancilico.dev/openshell-devbox:0.1.0
 GATEWAY_NAME=cancilico-host GITHUB_TOKEN="$(gh auth token)" ./scripts/prepare-cvision-sandbox.sh
 ```
 
@@ -44,10 +45,18 @@ GATEWAY_NAME=cancilico-host GITHUB_TOKEN="$(gh auth token)" ./scripts/prepare-cv
   /sandbox/workspace/cvision_superrepo
 ```
 
+Becomes:
+
+```bash
+./scripts/start-code-server-in-sandbox.sh \
+  cancilico-devbox-flex \
+  /sandbox/workspace/cvision_superrepo
+```
+
 ### 4. Validate sandbox-local code-server
 
 ```bash
-./scripts/validate-code-server-sandbox.sh cancilico-opencode-cvision
+./scripts/validate-code-server-sandbox.sh cancilico-devbox-flex
 ```
 
 ### 5. Local browser fallback via OpenShell forward

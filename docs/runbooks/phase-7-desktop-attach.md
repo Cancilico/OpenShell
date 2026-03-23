@@ -6,7 +6,7 @@ Make desktop `VS Code` / `Cursor` the first-class supported attachment path for 
 
 ## Primary sandbox target
 
-- sandbox: `cancilico-opencode-cvision`
+- sandbox: `cancilico-devbox-flex`
 - endpoint: `https://openshell-host.cancilico.dev:30051`
 - auth mode: OpenShell native mTLS
 
@@ -52,7 +52,7 @@ export GITHUB_TOKEN=$(gh auth token)
 
 This ensures:
 
-- `cancilico-opencode-cvision` exists
+- `cancilico-devbox-flex` exists
 - the `cvision_superrepo` checkout is present at `/sandbox/workspace/cvision_superrepo`
 - desktop SSH attachment works
 
@@ -81,8 +81,8 @@ openshell sandbox ssh-config -g cancilico-host cancilico-opencode-cvision
 Expected supported commands:
 
 ```bash
-openshell sandbox connect -g cancilico-host cancilico-opencode-cvision --editor vscode
-openshell sandbox connect -g cancilico-host cancilico-opencode-cvision --editor cursor
+openshell sandbox connect -g cancilico-host cancilico-devbox-flex --editor vscode
+openshell sandbox connect -g cancilico-host cancilico-devbox-flex --editor cursor
 ```
 
 Convenience wrappers:
@@ -95,7 +95,7 @@ Convenience wrappers:
 ### 5. Fallback shell attach
 
 ```bash
-openshell sandbox connect -g cancilico-host cancilico-opencode-cvision
+openshell sandbox connect -g cancilico-host cancilico-devbox-flex
 ```
 
 ## Current role of browser fallback

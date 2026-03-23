@@ -3,6 +3,7 @@ set -euo pipefail
 
 SANDBOX_NAME="${1:?sandbox name required}"
 PROJECT_DIR="${2:?project dir required}"
+OPENCODE_PORT="${3:-4096}"
 REMOTE_HOST="${REMOTE_HOST:-root@116.203.158.110}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/cancilico_k3s_ed25519}"
 
@@ -15,7 +16,7 @@ printf -v MIRROR_CMD 'env TELEGRAM_BOT_TOKEN=%q TELEGRAM_CHAT_ID=%q TELEGRAM_THR
   "${TELEGRAM_THREAD_ID:-}" \
   "${TELEGRAM_UPDATES_URL:-}" \
   "${TELEGRAM_SEND_URL:-}" \
-  "http://127.0.0.1:4096" \
+  "http://127.0.0.1:${OPENCODE_PORT}" \
   "${PROJECT_DIR}"
 
 ssh -i "${SSH_KEY}" "${REMOTE_HOST}" \
