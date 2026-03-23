@@ -1,5 +1,8 @@
 # Phase 8 OpenClaw Sandbox Runbook
 
+> This runbook now serves as the exploratory proof that OpenClaw can run on OpenShell.
+> The preferred DevEx direction is the developer-sandbox archetype in `phase-8-developer-sandbox.md`.
+
 ## Goal
 
 Bring up the first OpenClaw sandbox family on the OpenShell runtime and compare it against the existing `cancilico-openclaw` path.

@@ -19,6 +19,7 @@ Scope:
 - OpenShell gateway/runtime host bootstrap
 - OpenCode sandbox family
 - OpenClaw sandbox family
+- developer sandbox archetype with multiple repos + one OpenClaw control plane
 - Telegram mirror layering on top of OpenCode sandboxes
 - `flex` and `hardened` sandbox classes
 
@@ -29,10 +30,12 @@ Repo map:
 - `gateway/` - OpenShell gateway values, wrappers, manifest notes
 - `images/openshell-opencode/` - OpenCode sandbox image family
 - `images/openshell-openclaw/` - OpenClaw sandbox image family
+- `images/openshell-devbox/` - combined developer sandbox image family
 - `policies/hardened/` - hardened sandbox policy bundles
 - `policies/flex/` - flex sandbox policy bundles
 - `profiles/opencode/` - OpenCode runtime profiles
 - `profiles/openclaw/` - OpenClaw runtime profiles
+- `profiles/devbox/` - developer sandbox profiles
 - `scripts/` - validation and operator helpers
 
 Validation:

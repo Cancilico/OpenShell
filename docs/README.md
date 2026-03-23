@@ -9,4 +9,5 @@
 - `runbooks/phase-6-telegram-mirror.md` - first Telegram-backed OpenCode sandbox flow
 - `runbooks/phase-7-desktop-attach.md` - first-class desktop attach path for `cvision`
 - `runbooks/phase-7-browser-fallback.md` - sandbox-hosted browser editor fallback for `cvision`
+- `runbooks/phase-8-developer-sandbox.md` - revised devbox archetype with multi-repo sandbox + one OpenClaw
 - `runbooks/foundation-cleanup.md` - current substrate debt and cleanup order before later phases

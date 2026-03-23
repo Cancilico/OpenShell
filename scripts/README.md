@@ -42,6 +42,11 @@ Phase 8 scripts:
 - `publish-openclaw-ui.sh`
 - `get-openclaw-browser-url.sh`
 
+Developer sandbox scripts:
+- `sync-devbox-repos.sh`
+- `prepare-devbox-sandbox.sh`
+- `validate-devbox-sandbox.sh`
+
 Bootstrap helpers:
 - `build-supervisor-binary.sh`
 - `install-supervisor-on-host.sh`
