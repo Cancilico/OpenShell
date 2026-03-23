@@ -39,8 +39,8 @@ Phase 7 scripts:
 Phase 8 scripts:
 - `start-openclaw-in-sandbox.sh`
 - `validate-openclaw-sandbox.sh`
-- `get-openclaw-ui-url.sh`
-- `forward-openclaw-ui.sh`
+- `publish-openclaw-ui.sh`
+- `get-openclaw-browser-url.sh`
 
 Bootstrap helpers:
 - `build-supervisor-binary.sh`

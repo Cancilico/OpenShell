@@ -6,7 +6,7 @@ Bring up the first OpenClaw sandbox family on the OpenShell runtime and compare 
 
 ## Current image
 
-- `registry.cancilico.dev/openshell-openclaw:0.1.3`
+- `registry.cancilico.dev/openshell-openclaw:0.1.4`
 
 ## Current profile
 
@@ -20,7 +20,7 @@ Bring up the first OpenClaw sandbox family on the OpenShell runtime and compare 
 docker buildx build --builder oci-builder \
   --file images/openshell-openclaw/Dockerfile \
   --provenance=false --sbom=false \
-  --output type=image,name=registry.cancilico.dev/openshell-openclaw:0.1.3,push=true,oci-mediatypes=true \
+  --output type=image,name=registry.cancilico.dev/openshell-openclaw:0.1.4,push=true,oci-mediatypes=true \
   .
 ```
 
@@ -33,12 +33,13 @@ docker buildx build --builder oci-builder \
 ### 3. Local browser path via OpenShell port forwarding
 
 ```bash
-./scripts/forward-openclaw-ui.sh cancilico-openclaw-flex
+./scripts/publish-openclaw-ui.sh cancilico-openclaw-flex
+./scripts/get-openclaw-browser-url.sh cancilico-openclaw-flex
 ```
 
 Then open:
 
-- the printed `http://127.0.0.1:18791/?token=...` URL
+- the printed `http://openshell-host.cancilico.dev:31879/#token=...` URL
 
 ## Initial migration-gap checklist vs current `cancilico-openclaw`
 
@@ -65,4 +66,5 @@ Current proven behavior on `openshell-1`:
 
 Current caveat:
 
-- this local browser path currently uses SSH local forwarding generated from `openshell sandbox ssh-config`, not OpenShell's own `forward` subcommand
+- this path starts a host-local `kubectl port-forward` on `openshell-1` bound to `0.0.0.0:31879`
+- it is admin-IP gated at the host firewall layer, but not yet routed through the main cluster edge or Oathkeeper

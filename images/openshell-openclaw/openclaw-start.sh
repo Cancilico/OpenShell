@@ -15,7 +15,7 @@ if [ ! -f "${HOME}/.openclaw/openclaw.json" ]; then
     --secret-input-mode plaintext \
     --gateway-auth token \
     --gateway-token "${OPENCLAW_GATEWAY_TOKEN}" \
-    --gateway-bind loopback \
+    --gateway-bind lan \
     --gateway-port 18789 \
     --skip-channels \
     --skip-search \
