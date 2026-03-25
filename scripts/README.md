@@ -27,7 +27,9 @@ Phase 6 scripts:
 
 Phase 7 scripts:
 - `bootstrap-gateway-mtls-on-host.sh`
-- `register-mtls-gateway.sh`
+- `register-mtls-gateway.sh` (legacy pointer to the new flow)
+- `enroll-mtls-gateway.sh`
+- `enroll-mtls-gateway.py`
 - `validate-desktop-attach.sh`
 - `prepare-cvision-sandbox.sh`
 - `connect-cvision-vscode.sh`

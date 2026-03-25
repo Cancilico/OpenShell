@@ -25,13 +25,17 @@ On the OpenShell host:
 
 ```bash
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+export OPENBAO_CLIENT_CA_FILE=/opt/cancilico-openshell/runtime/pki/openshell-client-auth-ca.crt
 bash scripts/bootstrap-gateway-mtls-on-host.sh
 ```
 
-### 2. Register the mTLS gateway locally
+If the OpenBao client CA is not already present on disk, set `OPENBAO_ADDR` plus `OPENBAO_TOKEN` or `OPENBAO_TOKEN_FILE` so the bootstrap script can fetch `pki/ca/pem` before rotating the gateway trust bundle.
+
+### 2. Enroll the mTLS gateway locally
 
 ```bash
-./scripts/register-mtls-gateway.sh
+export OPENSHELL_GATEWAY_CA_PATH="$HOME/.config/openshell/gateways/cancilico-host/mtls/ca.crt"
+./scripts/enroll-mtls-gateway.sh
 ```
 
 This should populate:
@@ -40,6 +44,8 @@ This should populate:
 - `~/.config/openshell/gateways/cancilico-host/mtls/ca.crt`
 - `~/.config/openshell/gateways/cancilico-host/mtls/tls.crt`
 - `~/.config/openshell/gateways/cancilico-host/mtls/tls.key`
+
+The helper opens a browser to the protected enrollment route and completes the device registration through a loopback PKCE-style callback.
 
 ## Prepare the `cvision` sandbox
 

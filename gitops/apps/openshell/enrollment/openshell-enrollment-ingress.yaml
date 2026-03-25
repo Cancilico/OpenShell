@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: openshell-enrollment
+  annotations:
+    argocd.argoproj.io/sync-wave: "20"
+    traefik.ingress.kubernetes.io/router.middlewares: auth-oathkeeper-auth@kubernetescrd
+    cert-manager.io/cluster-issuer: letsencrypt-production
+spec:
+  tls:
+    - hosts:
+        - openshell-enroll.cancilico.dev
+      secretName: openshell-enroll-cancilico-dev-tls
+  rules:
+    - host: openshell-enroll.cancilico.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: openshell-enrollment-api
+                port:
+                  number: 8080

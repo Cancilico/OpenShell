@@ -5,6 +5,11 @@ namespace: openshell
 
 resources:
   - bridges/openshell-external.yaml
+  - enrollment/openshell-enrollment-config.yaml
+  - enrollment/openshell-enrollment-serviceaccount.yaml
+  - enrollment/openshell-enrollment-deployment.yaml
+  - enrollment/openshell-enrollment-service.yaml
+  - enrollment/openshell-enrollment-ingress.yaml
   - ingress/openshell-api.yaml
   - ingress/openshell-gateway.yaml
 
