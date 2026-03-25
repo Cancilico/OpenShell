@@ -6,6 +6,7 @@ import secrets
 import stat
 import sys
 import threading
+import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -66,8 +67,21 @@ def make_request(url, payload):
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            raw = response.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace").strip()
+        message = body[:400] if body else f"HTTP {exc.code}"
+        raise SystemExit(f"enrollment token exchange failed: {message}") from exc
+    except urllib.error.URLError as exc:
+        raise SystemExit(f"enrollment token exchange failed: {exc}") from exc
+
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        preview = raw.strip()[:400] or "<empty response>"
+        raise SystemExit(f"enrollment token exchange returned non-JSON: {preview}") from exc
 
 
 def load_json(path):
