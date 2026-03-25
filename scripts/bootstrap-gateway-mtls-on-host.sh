@@ -101,12 +101,13 @@ if [ ! -s "${RUNTIME_CLIENT_CERT_FILE}" ] || [ ! -s "${RUNTIME_CLIENT_KEY_FILE}"
     printf 'missing OPENBAO_TOKEN or OPENBAO_TOKEN_FILE for runtime client issuance\n' >&2
     exit 1
   fi
-  ISSUE_RESPONSE="$(curl -fsS -H "X-Vault-Token: ${OPENBAO_TOKEN}" -H "Content-Type: application/json" -X POST --data "{\"common_name\":\"${RUNTIME_CLIENT_CN}\",\"ttl\":\"2160h\",\"format\":\"pem\",\"private_key_format\":\"pkcs8\",\"uri_sans\":\"${RUNTIME_CLIENT_URI_SAN}\"}" "${OPENBAO_ADDR%/}/v1/pki/issue/openshell-runtime-client")"
+  ISSUE_RESPONSE_FILE="${PKI_DIR}/runtime-client-issue.json"
+  curl -fsS -H "X-Vault-Token: ${OPENBAO_TOKEN}" -H "Content-Type: application/json" -X POST --data "{\"common_name\":\"${RUNTIME_CLIENT_CN}\",\"ttl\":\"2160h\",\"format\":\"pem\",\"private_key_format\":\"pkcs8\",\"uri_sans\":\"${RUNTIME_CLIENT_URI_SAN}\"}" "${OPENBAO_ADDR%/}/v1/pki/issue/openshell-runtime-client" > "${ISSUE_RESPONSE_FILE}"
   python3 - <<PY
 import json
 from pathlib import Path
 
-payload = json.loads(${ISSUE_RESPONSE@Q})
+payload = json.loads(Path(${ISSUE_RESPONSE_FILE@Q}).read_text())
 data = payload.get("data", {})
 cert = data.get("certificate", "")
 key = data.get("private_key", "")
