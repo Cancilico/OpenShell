@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: registry.cancilico.dev/openshell-enrollment-api:0.2.0
+          image: registry.cancilico.dev/openshell-enrollment-api:0.2.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -29,6 +29,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: openshell-enrollment-config
+          volumeMounts:
+            - name: gateway-server-ca
+              mountPath: /var/run/openshell-gateway
+              readOnly: true
           readinessProbe:
             httpGet:
               path: /healthz
@@ -54,3 +58,7 @@ spec:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
+      volumes:
+        - name: gateway-server-ca
+          secret:
+            secretName: openshell-gateway-server-ca

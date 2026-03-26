@@ -14,6 +14,7 @@ data:
   OPENBAO_PKI_ROLE: openshell-gateway-client
   OPENSHELL_GATEWAY_ENDPOINT: https://openshell-host.cancilico.dev:30051
   OPENSHELL_GATEWAY_NAME: cancilico-host
+  OPENSHELL_GATEWAY_CA_PEM_FILE: /var/run/openshell-gateway/ca.crt
   OPENSHELL_PKCE_CODE_TTL_SECONDS: "300"
   OPENSHELL_CLIENT_CERT_DEFAULT_TTL_HOURS: "720"
   OPENSHELL_CLIENT_CERT_MAX_TTL_HOURS: "2160"

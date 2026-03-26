@@ -17,7 +17,7 @@ Small HTTP service that turns Oathkeeper-authenticated developer identity into p
 docker buildx build \
   --file images/openshell-enrollment-api/Dockerfile \
   --provenance=false --sbom=false \
-  --output type=image,name=registry.cancilico.dev/openshell-enrollment-api:0.2.0,push=true,oci-mediatypes=true \
+  --output type=image,name=registry.cancilico.dev/openshell-enrollment-api:0.2.1,push=true,oci-mediatypes=true \
   .
 ```
 

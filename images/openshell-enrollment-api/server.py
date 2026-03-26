@@ -98,6 +98,7 @@ class Config:
     gateway_endpoint: str
     gateway_name: str
     gateway_ca_pem: str
+    gateway_ca_pem_file: str
     default_ttl_hours: int
     max_ttl_hours: int
     pkce_code_ttl_seconds: int
@@ -122,11 +123,23 @@ class Config:
             gateway_endpoint=os.getenv("OPENSHELL_GATEWAY_ENDPOINT", "https://openshell-host.cancilico.dev:30051"),
             gateway_name=os.getenv("OPENSHELL_GATEWAY_NAME", "cancilico-host"),
             gateway_ca_pem=os.getenv("OPENSHELL_GATEWAY_CA_PEM", ""),
+            gateway_ca_pem_file=os.getenv("OPENSHELL_GATEWAY_CA_PEM_FILE", ""),
             default_ttl_hours=int(os.getenv("OPENSHELL_CLIENT_CERT_DEFAULT_TTL_HOURS", "720")),
             max_ttl_hours=int(os.getenv("OPENSHELL_CLIENT_CERT_MAX_TTL_HOURS", "2160")),
             pkce_code_ttl_seconds=int(os.getenv("OPENSHELL_PKCE_CODE_TTL_SECONDS", "300")),
             request_timeout_seconds=int(os.getenv("REQUEST_TIMEOUT_SECONDS", "15")),
         )
+
+    def resolved_gateway_ca_pem(self):
+        if self.gateway_ca_pem.strip():
+            return self.gateway_ca_pem.strip()
+        if self.gateway_ca_pem_file:
+            try:
+                with open(self.gateway_ca_pem_file, "r", encoding="utf-8") as handle:
+                    return handle.read().strip()
+            except FileNotFoundError:
+                return ""
+        return ""
 
 
 class OpenBaoError(RuntimeError):
@@ -366,7 +379,7 @@ class EnrollmentApp:
             "gateway": {
                 "name": self.config.gateway_name,
                 "endpoint": self.config.gateway_endpoint,
-                "has_embedded_ca": bool(self.config.gateway_ca_pem.strip()),
+                "has_embedded_ca": bool(self.config.resolved_gateway_ca_pem()),
             },
             "certificate_policy": {
                 "default_ttl_hours": self.config.default_ttl_hours,
@@ -469,7 +482,7 @@ class EnrollmentApp:
             "gateway": {
                 "name": self.config.gateway_name,
                 "endpoint": self.config.gateway_endpoint,
-                "ca_pem": self.config.gateway_ca_pem,
+                "ca_pem": self.config.resolved_gateway_ca_pem(),
             },
             "device": device_record,
             "certificate": certificate,
